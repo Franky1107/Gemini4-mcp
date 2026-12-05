@@ -1,0 +1,19 @@
+[project]
+name = "gemini4-mcp"
+version = "0.1.0"
+description = "MCP server that lets Claude Desktop ask Google's Gemini 4 models (Hydrogen, Neon, Carbon)"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Sourav Mallick" }]
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.0,<3", "google-genai>=1.0"]
+
+[project.scripts]
+gemini4-mcp = "gemini4_mcp:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["gemini4_mcp.py"]
